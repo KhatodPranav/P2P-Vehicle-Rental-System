@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h1>Available Vehicles</h1>
+
+    {% if error %}
+        <div class="flash flash-error" role="alert">
+            <strong>Database Error:</strong>
+            <span>{{ error }}</span>
+        </div>
+    {% endif %}
+
+    <div class="vehicle-grid">
+        
+        {% for vehicle in vehicles %}
+        <div class="vehicle-card">
+            <img src="{{ vehicle.image_url or 'https://placehold.co/600x400/EFEFEF/AAAAAA?text=No+Image' }}" 
+                 alt="{{ vehicle.Make }} {{ vehicle.Model }}"
+                 onerror="this.src='https://placehold.co/600x400/EFEFEF/AAAAAA?text=Image+Error'">
+
+            <div class="card-body">
+                <div class="card-header">
+                    <h2>{{ vehicle.Make }} {{ vehicle.Model }}</h2>
+                    <span class="badge 
+                                 {% if 'sedan' in vehicle.TypeName.lower() or 'suv' in vehicle.TypeName.lower() %} badge-car
+                                 {% elif 'bike' in vehicle.TypeName.lower() or 'scooter' in vehicle.TypeName.lower() %} badge-bike
+                                 {% else %} badge-other {% endif %}">
+                        {{ vehicle.TypeName }}
+                    </span>
+                </div>
+                <p><strong>Year:</strong> {{ vehicle.Year }}</p>
+                <p><strong>Location:</strong> {{ vehicle.Address }}, {{ vehicle.City }}</p>
+            </div>
+            
+            <div class="card-footer">
+                <p class="price">
+                    ${{ "%.2f"|format(vehicle.DailyRate) }}
+                    <span>/ day</span>
+                </p>
+                
+                {% if session.customer_id %}
+                    <form action="{{ url_for('rent_vehicle') }}" method="POST">
+                        <input type="hidden" name="license_plate" value="{{ vehicle.LicensePlate }}">
+                        <button type="submit" class="button">Rent Now</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="button">Login to Rent</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        {% if not vehicles and not error %}
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                <p style="font-size: 1.2rem; color: var(--color-text-muted);">No vehicles are currently available for rent.</p>
+            </div>
+        {% endif %}
+
+    </div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <header class="hero">
+        <h1 class="hero-title">Find Your Perfect Rental</h1>
+        <p class="hero-subtitle">
+            From compact cars for city trips to rugged SUVs for an adventure,
+            we have the right vehicle for you. Register and start renting or list your
+            own vehicle today.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('view_vehicles') }}" class="button">Browse Vehicles</a>
+            <a href="{{ url_for('register') }}" class="button secondary">Register Today</a>
+        </div>
+    </header>
+
+    <section class="features-section">
+        <h2>A Vehicle for Every Need</h2>
+        <div class="vehicle-grid"> 
+            
+            <div class="vehicle-card">
+                <img src="/static/sedan.png" alt="Sleek Sedans">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h2>Sleek Sedans</h2>
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 18H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4.5M10 12H6v-4h4v4Z"/><path d="M12 18s-4.5-3.5-4.5-6a4.5 4.5 0 0 1 9 0c0 2.5-4.5 6-4.5 6Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m22 18-3-3-3 3"/><path d="M19 15v6"/></svg>
+                        </div>
+                    </div>
+                    <p>Perfect for city driving and business trips. Comfortable, stylish, and fuel-efficient.</p>
+                </div>
+            </div>
+            
+            <div class="vehicle-card">
+                <img src="/static/suv.png" alt="Rugged SUVs">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h2>Rugged SUVs</h2>
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16.5 12 15l-2 1.5"/><path d="M20 10.5 18 9l-2 1.5"/><path d="M20 18.5 18 17l-2 1.5"/><path d="m14 13-2-1.5-2 1.5"/><path d="M4 6.5 6 5l2 1.5"/><path d="M4 14.5 6 13l2 1.5"/><path d="m14 8-2-1.5-2 1.5"/><path d="M4 10.5 6 9l2 1.5"/><circle cx="12" cy="12" r="10"/></svg>
+                        </div>
+                    </div>
+                    <p>Explore the outdoors or travel with the whole family. Spacious and powerful.</p>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="/static/scooter.png" alt="Zippy Scooters">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h2>Scooters</h2>
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 17.5h-5.5V15h3l3-10H6V3h9.5l-3 10H15V15Z"/></svg>
+                        </div>
+                    </div>
+                    <p>The easiest way to get around town. Easy to park, fun to ride, and great on gas.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

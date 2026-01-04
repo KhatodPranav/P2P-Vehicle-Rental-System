@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav id="main-nav">
+        <div class="container">
+            <a href="{{ url_for('index') }}" id="brand">VehicleRent</a>
+            <div class="nav-links">
+                <a href="{{ url_for('view_vehicles') }}">Rent a Vehicle</a>
+                
+                {% if session.customer_id %}
+                    <a href="{{ url_for('view_rentals') }}">Active Rentals</a>
+                    <a href="{{ url_for('add_vehicle') }}" class="cta-button">Add New Vehicle</a>
+
+                    {% if session.is_admin %}
+                        <a href="{{ url_for('view_customers') }}">Customers</a>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('logout') }}">Logout ({{ session.first_name }})</a>
+
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}" class="cta-button">Register</a>
+                {% endif %}
+
+                <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">
+                    <span class="theme-toggle-icon"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2025 Vehicle Rental System. DBMS Project.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

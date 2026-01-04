@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="form-container">
+    <form action="{{ url_for('add_vehicle') }}" method="POST">
+        <h1>Add New Vehicle</h1>
+        
+        {% if error %}
+            <div class="flash flash-error" role="alert">
+                <span>{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="license_plate">License Plate</label>
+            <input type="text" id="license_plate" name="license_plate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="make">Make</label>
+            <input type="text" id="make" name="make" placeholder="e.g., Toyota" required>
+        </div>
+
+        <div class="form-group">
+            <label for="model">Model</label>
+            <input type="text" id="model" name="model" placeholder="e.g., Camry" required>
+        </div>
+
+        <div class="form-group">
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" min="1990" max="2025" step="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="daily_rate">Daily Rate ($)</label>
+            <input type="number" id="daily_rate" name="daily_rate" min="0" step="0.01" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="image_url">Image URL (Optional)</label>
+            <input type="text" id="image_url" name="image_url" placeholder="https://example.com/image.png">
+        </div>
+
+        <div class="form-group">
+            <label for="type_id">Vehicle Type</label>
+            <select id="type_id" name="type_id" required>
+                <option value="" disabled selected>Select a type...</option>
+                {% for vtype in vehicle_types %}
+                <option value="{{ vtype.TypeID }}">{{ vtype.TypeName }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="location_address">Location Address</label>
+            <input type="text" id="location_address" name="location_address" placeholder="123 Main St" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="location_city">Location City</label>
+            <input type="text" id="location_city" name="location_city" placeholder="Downtown" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location_state">Location State</label>
+            <input type="text" id="location_state" name="location_state" placeholder="CA" required>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="button" style="width: 100%;">Add Vehicle</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
